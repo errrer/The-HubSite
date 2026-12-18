@@ -19,7 +19,7 @@
 
   <header class="nav" id="nav">
     <a class="brand" href="#top">
-      <img src="assets/hub-logo.png" alt="" width="34" height="34">
+      <img id="secretLogo" src="assets/hub-logo.png" alt="" width="34" height="34">
       <span>The Hub</span>
     </a>
     <nav>
@@ -114,7 +114,23 @@
     </div>
   </div>
 
+  <!-- SECRET GAME -->
+  <div class="game" id="game" aria-hidden="true">
+    <div class="modal-backdrop" data-gclose></div>
+    <div class="game-card" role="dialog" aria-modal="true" aria-label="Hub Catch">
+      <button class="modal-x" data-gclose aria-label="Close game">×</button>
+      <div class="game-top">
+        <span>Score <b id="gScore">0</b></span>
+        <span id="gLives" class="lives"></span>
+        <span>Best <b id="gBest">0</b></span>
+      </div>
+      <canvas id="gCanvas" width="420" height="600"></canvas>
+      <p class="game-help">Move with your mouse, finger or ← → keys. 🍌 +1 · 👑 +5 · 🥥 hurts!</p>
+    </div>
+  </div>
+
   <script src="data.js"></script>
   <script src="script.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>

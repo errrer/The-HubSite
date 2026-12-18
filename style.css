@@ -279,3 +279,33 @@ h2{font-size:clamp(2rem,6vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-h
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* LEFT-THE-GROUP */
+.left-row{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.left-lbl{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#f08a7c}
+.left-row .names{margin-top:10px}
+.name.left{border-color:rgba(240,138,124,.5);opacity:.85}
+.name.left sup{color:#f08a7c}
+.left-none{margin-top:16px;font-size:.85rem;color:var(--muted)}
+.legend i.red{color:#f08a7c}
+.card small.gone{color:#f08a7c}
+.brand img{cursor:pointer;transition:transform .2s}
+.brand img:active{transform:scale(.88) rotate(-8deg)}
+
+/* SECRET GAME */
+.game{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:12px}
+.game.open{display:flex}
+.game-card{
+  position:relative;width:min(440px,100%);max-height:96vh;
+  background:var(--card);border:1px solid var(--amber);border-radius:24px;
+  padding:18px 16px 14px;text-align:center;box-shadow:0 0 70px rgba(242,180,90,.2);
+  animation:pop .25s ease;
+}
+.game-top{display:flex;justify-content:space-between;align-items:center;padding:0 34px 10px 4px;font-size:.9rem;color:var(--muted);font-weight:600}
+.game-top b{color:var(--amber);font-size:1.1rem}
+.lives{letter-spacing:2px}
+#gCanvas{
+  width:100%;height:auto;aspect-ratio:7/10;max-height:70vh;border-radius:16px;display:block;
+  background:linear-gradient(#10141c,#1b1410);touch-action:none;cursor:none;
+}
+.game-help{font-size:.78rem;color:var(--muted);margin-top:10px}

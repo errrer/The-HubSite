@@ -55,6 +55,13 @@
       <button class="name${joined.includes(m) ? " new" : ""}" data-member="${m}">
         <span class="dot" style="background:${colorOf(m)}">${m[0]}</span>${m}${joined.includes(m) ? "<sup>NEW</sup>" : ""}
       </button>`).join("");
+    const leftChips = left.map(m => `
+      <button class="name left" data-member="${m}">
+        <span class="dot" style="background:${colorOf(m)}">${m[0]}</span>${m}<sup>LEFT</sup>
+      </button>`).join("");
+    const leftBlock = !prev ? "" : left.length
+      ? `<div class="left-row"><p class="left-lbl">Left the group (${left.length})</p><div class="names">${leftChips}</div></div>`
+      : `<p class="left-none">Nobody left in this era</p>`;
     return `
       <article class="era reveal">
         <div class="era-top">
@@ -64,10 +71,10 @@
         <p class="era-blurb">${e.blurb}</p>
         <p class="era-leader">Leader: <b>${e.leader}</b> · ${e.members.length} members</p>
         <div class="names">${chips}</div>
-        ${left.length ? `<p class="moved"><b>Moved on:</b> ${left.join(", ")}</p>` : ""}
+        ${leftBlock}
       </article>`;
   }).join("") +
-  `<p class="legend reveal"><span><i>NEW</i> = joined in that era</span></p>`;
+  `<p class="legend reveal"><span><i>NEW</i> = joined in that era</span><span><i class="red">LEFT</i> = left before that era</span></p>`;
 
   /* ---------- Leaders ---------- */
   $("leadersList").innerHTML = LEADERS.map(l => `
@@ -103,6 +110,7 @@
         ${avatar(n)}
         <h4>${n}</h4>
         <small>Joined in ${firstEra(n).short === "Foundation" ? "the Foundation" : firstEra(n).label.split(" – ")[0]}</small>
+        ${isCurrent(n) ? "" : `<small class="gone">Left after ${erasOf(n).slice(-1)[0].label}</small>`}
         <div class="badges">${badgesFor(n)}</div>
       </button>`).join("");
   }
@@ -129,7 +137,7 @@
     });
     $("mSummary").textContent =
       `${n} has been part of ${mine.length} of ${ERAS.length} eras` +
-      (isCurrent(n) ? " and is still in The Hub." : ".") +
+      (isCurrent(n) ? " and is still in The Hub." : `. Left The Hub after ${mine.slice(-1)[0].label}.`) +
       (roles.length ? ` ${n} ${roles.join(" and ")}.` : "");
     $("mJourney").innerHTML = ERAS.map(e => {
       const inn = e.members.includes(n);
@@ -165,6 +173,14 @@
     });
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  /* ---------- Secret: tap the monkey in the corner ---------- */
+  const secret = $("secretLogo");
+  if (secret) secret.addEventListener("click", ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (window.HubGame) window.HubGame.open();
+  });
 
   const growth = $("growth");
   const gio = new IntersectionObserver(entries => {
