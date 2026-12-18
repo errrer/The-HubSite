@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Hub — The Lore</title>
+  <meta name="description" content="The story of The Hub: how the group grew, who was in it every year, and who led it.">
+  <meta name="theme-color" content="#0c0e11">
+  <link rel="icon" type="image/png" href="assets/hub-logo.png">
+  <meta property="og:title" content="The Hub — The Lore">
+  <meta property="og:description" content="How The Hub grew, who was in it every year, and who led it.">
+  <meta property="og:image" content="assets/hub-logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top">
+      <img src="assets/hub-logo.png" alt="" width="34" height="34">
+      <span>The Hub</span>
+    </a>
+    <nav>
+      <a href="#story">Story</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#leaders">Leaders</a>
+      <a href="#members">Members</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <img class="hero-logo" src="assets/hub-logo.png" alt="The Hub's mascot, a crested macaque with a knowing grin">
+      <p class="eyebrow">The official lore archive</p>
+      <h1>The <span class="grad">Hub</span></h1>
+      <p class="tagline">From four founders to a whole crew. This is how it happened, and who was there.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#timeline">Read the lore</a>
+        <a class="btn" href="#members">Meet the members</a>
+      </div>
+      <div class="stats" id="stats"></div>
+      <a class="scroll-hint" href="#story" aria-label="Scroll down">↓</a>
+    </section>
+
+    <!-- STORY / GROWTH -->
+    <section class="section" id="story">
+      <div class="wrap">
+        <p class="eyebrow">Chapter one</p>
+        <h2>How The Hub grew</h2>
+        <p class="lead">It started with four. Over the years members came, some moved on, and the group kept growing. Each bar below is the number of members in that era.</p>
+        <div class="growth" id="growth"></div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section alt" id="timeline">
+      <div class="wrap">
+        <p class="eyebrow">Chapter two</p>
+        <h2>The timeline</h2>
+        <p class="lead">Every era of The Hub, who was in it, and who was running it. Tap any name to see their full journey.</p>
+        <div class="timeline" id="timelineList"></div>
+      </div>
+    </section>
+
+    <!-- LEADERS -->
+    <section class="section" id="leaders">
+      <div class="wrap">
+        <p class="eyebrow">Chapter three</p>
+        <h2>The leaders</h2>
+        <p class="lead">Every group needs someone steering it. These are the people who have led The Hub.</p>
+        <div class="leaders" id="leadersList"></div>
+      </div>
+    </section>
+
+    <!-- MEMBERS -->
+    <section class="section alt" id="members">
+      <div class="wrap">
+        <p class="eyebrow">Chapter four</p>
+        <h2>The members</h2>
+        <p class="lead">Everyone who has ever been part of The Hub. Tap a card for their story.</p>
+        <div class="filters" id="filters" role="tablist" aria-label="Filter members">
+          <button class="chip active" data-filter="all">Everyone</button>
+          <button class="chip" data-filter="current">Current</button>
+          <button class="chip" data-filter="former">Previous</button>
+          <button class="chip" data-filter="leader">Leaders</button>
+          <button class="chip" data-filter="founder">Founders</button>
+        </div>
+        <div class="grid" id="memberGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <img src="assets/hub-logo.png" alt="" width="44" height="44">
+    <p><strong>The Hub</strong> · The lore is still being written.</p>
+  </footer>
+
+  <!-- MEMBER MODAL -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mName">
+      <button class="modal-x" data-close aria-label="Close">×</button>
+      <div class="avatar big" id="mAvatar"></div>
+      <h3 id="mName"></h3>
+      <div class="badges" id="mBadges"></div>
+      <p class="m-sum" id="mSummary"></p>
+      <ol class="journey" id="mJourney"></ol>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
