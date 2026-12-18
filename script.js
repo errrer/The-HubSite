@@ -23,7 +23,7 @@
 
   /* ---------- Stats ---------- */
   $("stats").innerHTML = [
-    [ALL.length, "Members ever"],
+    [ALL.length, "All-time members"],
     [lastEra.members.length, "In the Hub now"],
     [ERAS.length, "Eras"],
     [leaderNames.size, "Leaders"]
