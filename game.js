@@ -33,6 +33,7 @@
   }
 
   function open() {
+    root.hidden = false;
     root.classList.add("open");
     root.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -43,6 +44,7 @@
   function close() {
     running = false; cancelAnimationFrame(raf);
     root.classList.remove("open");
+    root.hidden = true;
     root.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
